@@ -1,32 +1,34 @@
-const picturesContainer = document.querySelector('.pictures');
-const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
+const picturesContainerElement = document.querySelector('.pictures');
+const pictureTemplateElement = document.querySelector('#picture').content.querySelector('.picture');
 
-const createPicture = (photo, onPictureClick) => {
+const createPictureElement = (photo, callback) => {
   const { url, description, likes, comments } = photo;
-  const picture = pictureTemplate.cloneNode(true);
-  const image = picture.querySelector('.picture__img');
+  const pictureElement = pictureTemplateElement.cloneNode(true);
+  const imageElement = pictureElement.querySelector('.picture__img');
 
-  image.src = url;
-  image.alt = description;
-  picture.querySelector('.picture__likes').textContent = likes;
-  picture.querySelector('.picture__comments').textContent = comments.length;
+  imageElement.src = url;
+  imageElement.alt = description;
+  pictureElement.querySelector('.picture__likes').textContent = likes;
+  pictureElement.querySelector('.picture__comments').textContent = comments.length;
 
-  picture.addEventListener('click', (evt) => {
+  const onPictureClick = (evt) => {
     evt.preventDefault();
-    onPictureClick(photo);
-  });
+    callback(photo);
+  };
 
-  return picture;
+  pictureElement.addEventListener('click', onPictureClick);
+
+  return pictureElement;
 };
 
-const renderPictures = (photos, onPictureClick) => {
+const renderPictures = (photos, callback) => {
   const fragment = document.createDocumentFragment();
 
   photos.forEach((photo) => {
-    fragment.append(createPicture(photo, onPictureClick));
+    fragment.append(createPictureElement(photo, callback));
   });
 
-  picturesContainer.append(fragment);
+  picturesContainerElement.append(fragment);
 };
 
 export { renderPictures };

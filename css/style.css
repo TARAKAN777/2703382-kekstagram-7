@@ -1395,3 +1395,9 @@ main {
 .hidden {
   display: none;
 }
+
+.img-upload__error {
+  margin: -10px 0 15px;
+  font-size: 14px;
+  color: #ff4e4e;
+}

@@ -1,10 +1,13 @@
-import { getRandomInteger, getRandomArrayElement, createIdGenerator } from './util.js';
+import { getRandomInteger, getRandomBoolean, getRandomArrayElement, createIdGenerator } from './util.js';
 
 const PHOTOS_COUNT = 25;
+const FIRST_PHOTO_ID = 1;
 const MIN_LIKES = 15;
 const MAX_LIKES = 200;
+const MIN_COMMENTS = 0;
 const MAX_COMMENTS = 30;
-const AVATARS_COUNT = 6;
+const MIN_AVATAR_NUMBER = 1;
+const MAX_AVATAR_NUMBER = 6;
 
 const DESCRIPTIONS = [
   'Отличный день на побережье',
@@ -42,7 +45,7 @@ const generateCommentId = createIdGenerator();
 const createMessage = () => {
   const sentences = [getRandomArrayElement(MESSAGES)];
 
-  if (getRandomInteger(0, 1) === 1) {
+  if (getRandomBoolean()) {
     let secondSentence = getRandomArrayElement(MESSAGES);
 
     while (secondSentence === sentences[0]) {
@@ -57,19 +60,19 @@ const createMessage = () => {
 
 const createComment = () => ({
   id: generateCommentId(),
-  avatar: `img/avatar-${getRandomInteger(1, AVATARS_COUNT)}.svg`,
+  avatar: `img/avatar-${getRandomInteger(MIN_AVATAR_NUMBER, MAX_AVATAR_NUMBER)}.svg`,
   message: createMessage(),
   name: getRandomArrayElement(NAMES),
 });
 
-const createPhoto = (index) => ({
-  id: index,
-  url: `photos/${index}.jpg`,
+const createPhoto = (id) => ({
+  id,
+  url: `photos/${id}.jpg`,
   description: getRandomArrayElement(DESCRIPTIONS),
   likes: getRandomInteger(MIN_LIKES, MAX_LIKES),
-  comments: Array.from({ length: getRandomInteger(0, MAX_COMMENTS) }, createComment),
+  comments: Array.from({ length: getRandomInteger(MIN_COMMENTS, MAX_COMMENTS) }, createComment),
 });
 
-const createPhotos = () => Array.from({ length: PHOTOS_COUNT }, (_, index) => createPhoto(index + 1));
+const createPhotos = () => Array.from({ length: PHOTOS_COUNT }, (_, index) => createPhoto(index + FIRST_PHOTO_ID));
 
 export { createPhotos };

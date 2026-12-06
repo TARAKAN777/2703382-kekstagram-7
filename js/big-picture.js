@@ -1,4 +1,4 @@
-import { isEscapeKey } from './util.js';
+import { isEscapeKey, showModal, hideModal, HIDDEN_CLASS } from './util.js';
 
 const COMMENT_AVATAR_SIZE = 35;
 const COMMENTS_STEP = 5;
@@ -53,7 +53,7 @@ const renderNextComments = () => {
   shownCommentsCount += nextComments.length;
 
   updateCommentCounter();
-  commentsLoaderElement.classList.toggle('hidden', shownCommentsCount >= currentComments.length);
+  commentsLoaderElement.classList.toggle(HIDDEN_CLASS, shownCommentsCount >= currentComments.length);
 };
 
 const onCommentsLoaderClick = () => {
@@ -61,8 +61,7 @@ const onCommentsLoaderClick = () => {
 };
 
 function closeBigPicture() {
-  bigPictureElement.classList.add('hidden');
-  document.body.classList.remove('modal-open');
+  hideModal(bigPictureElement);
   document.removeEventListener('keydown', onDocumentKeydown);
   cancelButtonElement.removeEventListener('click', onCancelButtonClick);
   commentsLoaderElement.removeEventListener('click', onCommentsLoaderClick);
@@ -90,8 +89,7 @@ const openBigPicture = ({ url, description, likes, comments }) => {
   commentsListElement.replaceChildren();
   renderNextComments();
 
-  bigPictureElement.classList.remove('hidden');
-  document.body.classList.add('modal-open');
+  showModal(bigPictureElement);
   document.addEventListener('keydown', onDocumentKeydown);
   cancelButtonElement.addEventListener('click', onCancelButtonClick);
   commentsLoaderElement.addEventListener('click', onCommentsLoaderClick);
