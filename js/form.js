@@ -1,5 +1,7 @@
 import { isEscapeKey, showModal, hideModal } from './util.js';
 import { validateForm, resetValidation } from './validation.js';
+import { initScale, resetScale } from './scale.js';
+import { initEffects, resetEffects } from './effects.js';
 
 const formElement = document.querySelector('.img-upload__form');
 const fileInputElement = formElement.querySelector('.img-upload__input');
@@ -12,6 +14,8 @@ function closeForm() {
   hideModal(overlayElement);
   formElement.reset();
   resetValidation();
+  resetScale();
+  resetEffects();
 
   document.removeEventListener('keydown', onDocumentKeydown);
   cancelButtonElement.removeEventListener('click', onCancelButtonClick);
@@ -45,6 +49,8 @@ function onTextFieldKeydown(evt) {
 
 const openForm = () => {
   showModal(overlayElement);
+  initScale();
+  initEffects();
 
   document.addEventListener('keydown', onDocumentKeydown);
   cancelButtonElement.addEventListener('click', onCancelButtonClick);
