@@ -1401,3 +1401,16 @@ main {
   font-size: 14px;
   color: #ff4e4e;
 }
+
+.data-error {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 10px 3px;
+  font-size: 20px;
+  text-align: center;
+  color: #ffffff;
+  background-color: #ff4e4e;
+}
