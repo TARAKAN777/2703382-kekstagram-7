@@ -1,5 +1,7 @@
+const PICTURE_SELECTOR = '.picture';
+
 const picturesContainerElement = document.querySelector('.pictures');
-const pictureTemplateElement = document.querySelector('#picture').content.querySelector('.picture');
+const pictureTemplateElement = document.querySelector('#picture').content.querySelector(PICTURE_SELECTOR);
 
 const createPictureElement = (photo, callback) => {
   const { url, description, likes, comments } = photo;
@@ -21,7 +23,15 @@ const createPictureElement = (photo, callback) => {
   return pictureElement;
 };
 
+const clearPictures = () => {
+  picturesContainerElement
+    .querySelectorAll(PICTURE_SELECTOR)
+    .forEach((pictureElement) => pictureElement.remove());
+};
+
 const renderPictures = (photos, callback) => {
+  clearPictures();
+
   const fragment = document.createDocumentFragment();
 
   photos.forEach((photo) => {
