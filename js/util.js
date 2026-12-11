@@ -16,4 +16,13 @@ const hideModal = (modalElement) => {
   document.body.classList.remove(MODAL_OPEN_CLASS);
 };
 
-export { HIDDEN_CLASS, isEscapeKey, checkStringLength, showModal, hideModal };
+const debounce = (callback, timeoutDelay) => {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback(...rest), timeoutDelay);
+  };
+};
+
+export { HIDDEN_CLASS, isEscapeKey, checkStringLength, showModal, hideModal, debounce };
